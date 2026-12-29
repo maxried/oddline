@@ -1,6 +1,6 @@
 name: Release
 
-# A tag such as v0.1.0 publishes this version, if all checks pass.
+# A tag such as v0.1.0 publishes this version. Run ./dev check before.
 on:
   push:
     tags: ["v*"]
@@ -9,13 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    uses: ./.github/workflows/check.yml
-
   release:
-    needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:

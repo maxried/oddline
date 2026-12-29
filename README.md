@@ -63,8 +63,10 @@ onto the window. The window does not run as root: for files in `/etc` it shows t
 The terminal version needs Python 3.11 or later and nothing else:
 
 ```
-uv tool install .
+uv tool install https://github.com/maxried/oddline/releases/download/v0.1.0/oddline-0.1.0-py3-none-any.whl
 ```
+
+In a copy of this repository `uv tool install .` does the same.
 
 For the window also install GTK 4, libadwaita 1.7 or later and PyGObject from your distribution (Fedora:
 `python3-gobject gtk4 libadwaita`, Debian: `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1`), and let oddline see them:

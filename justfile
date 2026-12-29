@@ -18,6 +18,18 @@ types:
 test *args:
     pytest -n auto --dist worksteal -m "not timing" --ignore=tests/gui {{ args }}
 
+# A short selection for GitHub. Run ./dev check before a release, which takes much longer.
+[parallel]
+quick: format-check lint types quick-tests quick-gui
+
+quick-tests:
+    pytest -n 2 --dist worksteal -m "not timing" tests/test_architecture.py tests/test_base.py \
+        tests/test_diff.py tests/test_guide.py tests/test_profiles.py tests/test_save.py \
+        tests/test_session.py tests/test_tui_many.py tests/test_tui_merge.py
+
+quick-gui:
+    tests/gui/environment.sh pytest -n 2 --dist worksteal tests/gui/test_dialogs.py tests/gui/test_keys.py
+
 # The window, with the Python and GTK of the system on a display that nobody sees.
 gui *args:
     tests/gui/environment.sh pytest -n 4 --dist worksteal tests/gui {{ args }}
