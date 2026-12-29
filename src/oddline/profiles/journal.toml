@@ -1,0 +1,46 @@
+# Output of journalctl (short, short-precise, short-iso) and classic syslog files.
+#
+# The host name stays part of the comparison: a different host is a real difference.
+name = "journal"
+
+[[prefix]]
+id = "syslog-timestamp"
+pattern = '^\w+\.? +\d+ \d\d:\d\d:\d\d(?:\.\d+)?\s'
+
+[[prefix]]
+id = "iso-timestamp"
+pattern = '^\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)?\s'
+
+# Syslog files such as kern.log have the time of the kernel in addition.
+[[mask]]
+id = "kernel-timestamp"
+pattern = '^\S*[^\s:] kernel: (?P<hide>\[\s*\d+\.\d+\](?:\[\s*[TC]\d+\])?\s?)'
+replace = ""
+
+# Only for the program after a host name, which never ends in a colon. So "kernel: IOAPIC[0]: " keeps
+# its number. A device that logs as "host IOAPIC[0]: " looks exactly like a program and loses it.
+[[mask]]
+id = "process-id"
+pattern = '^\S*[^\s:] [^\s:\[]+\[(?P<hide>\d+)\]: '
+replace = "<PID>"
+
+[[mask]]
+id = "cpu-mhz"
+pattern = '(?<!\d)\d+\.\d+(?= MHz)'
+replace = "<N>"
+
+[[mask]]
+id = "kvm-clock-offset"
+pattern = '(?<=kvm-clock: using sched offset of )\d+'
+replace = "<N>"
+
+[[mask]]
+id = "sched-clock"
+pattern = '(?<=sched_clock: Marking stable )\(-?\d+, -?\d+\)->\(-?\d+, -?\d+\)'
+replace = "<N>"
+
+[[mask]]
+id = "audit-timestamp"
+# With the serial number, which also counts anew at each boot
+pattern = '(?<=audit\()\d+\.\d+:\d+(?=\))'
+replace = "<TIME>"

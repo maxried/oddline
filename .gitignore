@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.venv/
+.hypothesis/
+.pytest_cache/
+dist/
+/corpus/local/*
+!/corpus/local/.gitkeep
+# Reproducible from the seed; MANIFEST holds the checksums. Write them with: ./dev corpus
+/corpus/generated/*
+!/corpus/generated/MANIFEST

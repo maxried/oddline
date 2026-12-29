@@ -1,0 +1,24 @@
+package = "squid"
+path = "/etc/squid/squid.conf"
+conffile = true  # listed in the conffiles of the package
+license = "GPL-2.0-or-later"
+
+[old]
+version = "5.7-2+deb12u5"
+sha1 = "012112dcbf2652f3b15727b655d17cb0a345b95b"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/s/squid/5.7-2+deb12u5/debian/copyright"
+
+[new]
+version = "6.13-2+deb13u4"
+sha1 = "17426852c09c531a53037ae80fe80d4208835abd"
+copyright_url = "https://sources.debian.org/data/main/s/squid/6.13-2+deb13u4/debian/copyright"
+
+[[edit]]
+reason = "Listen on the internal network only"
+old = "http_port 3128\n"
+new = "http_port 192.0.2.10:3128\n"
+
+[[edit]]
+reason = "Use more memory for the cache"
+old = "# cache_mem 256 MB\n"
+new = "cache_mem 1024 MB\n"

@@ -1,0 +1,34 @@
+package = "redis-server"
+path = "/etc/redis/redis.conf"
+conffile = true  # listed in the conffiles of the package
+license = "BSD-3-Clause"
+
+[old]
+version = "5:6.0.16-1+deb11u2"
+sha1 = "8e424ccd6768ead6b953c3b0438dc75fbf5ac1e4"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/r/redis/5:6.0.16-1+deb11u2/debian/copyright"
+
+[new]
+version = "5:7.0.15-1~deb12u7"
+sha1 = "0541bb2ab4451b7beffd79d46b25bebed85e3500"
+copyright_url = "https://sources.debian.org/data/main/r/redis/5:7.0.15-1~deb12u7/debian/copyright"
+
+[[edit]]
+reason = "Listen on the internal network; the new package changes the same line"
+old = "bind 127.0.0.1 ::1\n"
+new = "bind 127.0.0.1 192.0.2.10\n"
+
+[[edit]]
+reason = "Limit memory use"
+old = "# maxmemory <bytes>\n"
+new = "maxmemory 512mb\n"
+
+[[edit]]
+reason = "Drop the least recently used keys when memory is full"
+old = "# maxmemory-policy noeviction\n"
+new = "maxmemory-policy allkeys-lru\n"
+
+[[edit]]
+reason = "Do not lose writes on a crash"
+old = "appendonly no\n"
+new = "appendonly yes\n"

@@ -1,0 +1,34 @@
+package = "nginx-common"
+path = "/etc/nginx/nginx.conf"
+conffile = true  # listed in the conffiles of the package
+license = "BSD-2-Clause"
+
+[old]
+version = "1.18.0-6.1+deb11u3"
+sha1 = "8ff3dd4fa676132857ae9f49c7af46352b0efb79"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/n/nginx/1.18.0-6.1+deb11u3/debian/copyright"
+
+[new]
+version = "1.26.3-3+deb13u10"
+sha1 = "7f1053534d52482a4fd23500bb6e6d2780d45c7f"
+copyright_url = "https://sources.debian.org/data/main/n/nginx/1.26.3-3+deb13u10/debian/copyright"
+
+[[edit]]
+reason = "Handle more simultaneous connections"
+old = "\tworker_connections 768;\n"
+new = "\tworker_connections 4096;\n"
+
+[[edit]]
+reason = "Do not announce the version; the new package changes the same line"
+old = "\t# server_tokens off;\n"
+new = "\tserver_tokens off;\n"
+
+[[edit]]
+reason = "Drop old TLS versions; the new package changes the same line"
+old = "\tssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3; # Dropping SSLv3, ref: POODLE\n"
+new = "\tssl_protocols TLSv1.2 TLSv1.3;\n"
+
+[[edit]]
+reason = "Remove the example for a mail proxy, which this server never uses"
+old = "#mail {\n#\t# See sample authentication script at:\n#\t# http://wiki.nginx.org/ImapAuthenticateWithApachePhpScript\n#\n#\t# auth_http localhost/auth.php;\n#\t# pop3_capabilities \"TOP\" \"USER\";\n#\t# imap_capabilities \"IMAP4rev1\" \"UIDPLUS\";\n#\n#\tserver {\n#\t\tlisten     localhost:110;\n#\t\tprotocol   pop3;\n#\t\tproxy      on;\n#\t}\n#\n#\tserver {\n#\t\tlisten     localhost:143;\n#\t\tprotocol   imap;\n#\t\tproxy      on;\n#\t}\n#}\n"
+new = ""

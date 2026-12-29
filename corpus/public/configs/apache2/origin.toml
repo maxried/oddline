@@ -1,0 +1,24 @@
+package = "apache2"
+path = "/etc/apache2/sites-available/default-ssl.conf"
+conffile = true  # listed in the conffiles of the package
+license = "Apache-2.0"
+
+[old]
+version = "2.4.38-3+deb10u8"
+sha1 = "11151c04e5b9d27a33554113a230a4064aac9f9b"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/a/apache2/2.4.38-3+deb10u8/debian/copyright"
+
+[new]
+version = "2.4.71-1~deb13u1"
+sha1 = "ac8cf8eb18ee016115819203cd5f9b45012d8029"
+copyright_url = "https://sources.debian.org/data/main/a/apache2/2.4.71-1~deb13u1/debian/copyright"
+
+[[edit]]
+reason = "Real contact address; the new package only changes the indentation"
+old = "\t\tServerAdmin webmaster@localhost\n"
+new = "\t\tServerAdmin admin@example.org\n"
+
+[[edit]]
+reason = "Own certificate; the new package only changes the indentation"
+old = "\t\tSSLCertificateFile\t/etc/ssl/certs/ssl-cert-snakeoil.pem\n\t\tSSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key\n"
+new = "\t\tSSLCertificateFile\t/etc/ssl/certs/www.example.org.pem\n\t\tSSLCertificateKeyFile /etc/ssl/private/www.example.org.key\n"

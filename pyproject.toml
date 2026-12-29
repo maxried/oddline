@@ -1,0 +1,67 @@
+[project]
+name = "oddline"
+version = "0.1.0"
+description = "Compare and merge kernel logs and config files without losing the original lines"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Claude (Anthropic)" }]
+maintainers = [{ name = "maxried" }]
+dependencies = ["rapidfuzz>=4.0.1,<5", "rich>=15", "textual>=8.2.8,<9"]
+
+[project.optional-dependencies]
+gui = ["PyGObject>=3.48"]
+
+[project.scripts]
+oddline = "oddline.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177",
+    "mypy>=2.5",
+    "pygobject-stubs>=2.13",
+    "pytest>=9.2",
+    "pytest-xdist>=3.8",
+    "ruff>=0.17",
+    "rust-just>=1.60",
+]
+
+[tool.uv]
+# The stubs ask for it, but it needs a compiler, and tests of the window use the one of the system.
+exclude-dependencies = ["pygobject"]
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+disallow_any_explicit = true
+enable_error_code = ["ignore-without-code", "exhaustive-match"]
+mypy_path = "src"
+files = ["src", "tests", "corpus/tools"]
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config -p no:cacheprovider"
+xfail_strict = true
+markers = ["timing: measures time or memory and must run alone"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "."]
+extend-exclude = ["corpus/public", "corpus/generated", "corpus/local"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "PT", "RET", "C4", "PTH", "ANN", "ERA"]
+# Magic numbers and argument counts are judged in review, not by a fixed limit.
+ignore = ["PLR2004", "PLR0911", "PLR0913", "PLR0917", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+# The tests let every single call of os fail, which pathlib would hide.
+"src/oddline/engine/save.py" = ["PTH"]
+"tests/**" = ["PLR0915"]

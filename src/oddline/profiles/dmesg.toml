@@ -1,0 +1,41 @@
+# Kernel log as printed by dmesg or a serial console.
+#
+# Addresses, memory ranges, BARs and CPU features are deliberately not masked: they are what
+# changes when the hypervisor changes.
+name = "dmesg"
+
+[[prefix]]
+id = "kernel-timestamp"
+pattern = '^(?:<\d+>)?\[\s*\d+\.\d+\](?:\[\s*[TC]\d+\])?\s?'
+
+# dmesg --time-format=iso. journalctl writes a point or nothing in front of the fraction.
+[[prefix]]
+id = "iso-timestamp"
+pattern = '^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d,\d+[+-]\d\d:\d\d\s'
+
+# dmesg --ctime, month and day names in any language
+[[prefix]]
+id = "wall-clock-timestamp"
+pattern = '^\[\w+\.? \w+\.? +\d+ \d\d:\d\d:\d\d \d{4}\]\s?'
+
+# The part in front of the digits keeps the search fast on long rows of digits.
+[[mask]]
+id = "cpu-mhz"
+pattern = '(?<!\d)\d+\.\d+(?= MHz)'
+replace = "<N>"
+
+[[mask]]
+id = "kvm-clock-offset"
+pattern = '(?<=kvm-clock: using sched offset of )\d+'
+replace = "<N>"
+
+[[mask]]
+id = "sched-clock"
+pattern = '(?<=sched_clock: Marking stable )\(-?\d+, -?\d+\)->\(-?\d+, -?\d+\)'
+replace = "<N>"
+
+[[mask]]
+id = "audit-timestamp"
+# With the serial number, which also counts anew at each boot
+pattern = '(?<=audit\()\d+\.\d+:\d+(?=\))'
+replace = "<TIME>"

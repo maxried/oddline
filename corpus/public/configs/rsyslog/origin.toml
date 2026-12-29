@@ -1,0 +1,24 @@
+package = "rsyslog"
+path = "/etc/rsyslog.conf"
+conffile = true  # listed in the conffiles of the package
+license = "GPL-3.0-or-later"
+
+[old]
+version = "8.2102.0-2+deb11u1"
+sha1 = "21c67c2a7d0a52578089bd82759c375a9a19c292"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/r/rsyslog/8.2102.0-2+deb11u1/debian/copyright"
+
+[new]
+version = "8.2504.0-1+deb13u2"
+sha1 = "36f7b6993c7cb82a084e309dfb03e4825ac8c253"
+copyright_url = "https://sources.debian.org/data/main/r/rsyslog/8.2504.0-1+deb13u2/debian/copyright"
+
+[[edit]]
+reason = "Receive logs from switches over UDP"
+old = "#module(load=\"imudp\")\n#input(type=\"imudp\" port=\"514\")\n"
+new = "module(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")\n"
+
+[[edit]]
+reason = "Collect mail errors in one place; the new package deletes this line"
+old = "mail.err\t\t\t/var/log/mail.err\n"
+new = "mail.err\t\t\t/var/log/mail/errors.log\n"

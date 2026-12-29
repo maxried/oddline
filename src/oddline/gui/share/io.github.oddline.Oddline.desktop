@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=oddline
+GenericName=File Comparison
+Comment=Compare and merge kernel logs and config files
+Exec=oddline gui %F
+Icon=io.github.oddline.Oddline
+Terminal=false
+Categories=GTK;Utility;TextTools;
+Keywords=diff;merge;compare;log;config;
+MimeType=text/plain;text/x-log;
+StartupNotify=true

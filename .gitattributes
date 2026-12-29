@@ -1,0 +1,3 @@
+# Test data must stay byte for byte as recorded.
+corpus/public/** -text
+corpus/generated/** -text

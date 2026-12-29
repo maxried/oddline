@@ -1,0 +1,27 @@
+#!/bin/sh
+# Run a just recipe inside the development container: ./dev check
+# "./dev sh -c '...'" style access is available as: ./dev exec <command> [args]
+set -eu
+cd "$(dirname "$0")"
+image=localhost/oddline-dev
+tag=$(sha256sum Containerfile | cut -c1-12)
+if ! podman image exists "$image:$tag"; then
+    podman build --quiet --tag "$image:$tag" --file Containerfile . >&2
+fi
+tty=
+if [ -t 0 ] && [ -t 1 ]; then tty=-t; fi
+# Every copy of the repository has its own environment, so that two of them can run at the same time.
+environment=/cache/venv-$(pwd -P | sha256sum | cut -c1-12)
+# label=disable: the repository keeps its SELinux labels. core=0: no core dumps on the host.
+run() {
+    podman run --rm -i $tty --init --security-opt label=disable --ulimit core=0 \
+        --volume "$PWD:/src" --volume oddline-cache:/cache \
+        --env UV_PROJECT_ENVIRONMENT="$environment" --env MYPY_CACHE_DIR="$environment/mypy" \
+        "$image:$tag" "$@"
+}
+if [ "${1:-}" = exec ]; then
+    shift
+    run "$@"
+else
+    run uv run --quiet --frozen --python 3.11 --project /src just "$@"
+fi

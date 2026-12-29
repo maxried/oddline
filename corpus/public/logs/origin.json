@@ -1,0 +1,59 @@
+{
+  "qemu": "QEMU emulator version 11.1.3 (qemu-11.1.3-1.fc45)",
+  "kernel": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/netboot-3.25.1/vmlinuz-virt",
+    "sha256": "e0d2b6564c86a6979191387635e362b980ae948046dc0e4c85112064245adea2"
+  },
+  "initramfs": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/netboot-3.25.1/initramfs-virt",
+    "sha256": "229a8c43670fb2bebcfa8d8970cd91db64475b96ac00e7b949f6b681ff61c878"
+  },
+  "init": "The initramfs is extended by the init script in corpus/tools/record_logs.py",
+  "recordings": {
+    "baseline-1": {
+      "change": "nothing",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "5a1a954d8c11a880dc3fa48f136a50e4c98393031986a8e8b8cf372a31b2ebb6"
+    },
+    "baseline-2": {
+      "change": "nothing",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "895f6e8a8fa1e6b7e60715b2899d04dcb6739f1efbccfc426058c7b908aff503"
+    },
+    "baseline-3": {
+      "change": "nothing",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "d04b84810d93b814f87099a082e18c19a464f98770e91a6c9600b28101dfce8b"
+    },
+    "baseline-4": {
+      "change": "nothing",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "a4efb5b7e2782aa00c112b272115e2c47370138e86355bd4e296fc72a941639f"
+    },
+    "cpu-model": {
+      "change": "CPU model EPYC-Milan-v2 instead of EPYC-Rome-v4",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Milan-v2,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "01bdabf4b6acbbd1ffc9dcccfd438f354bf28e0b7ebcedc260ab4e76ed7775b3"
+    },
+    "cpu-count": {
+      "change": "4 CPUs instead of 2",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 4 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "cb9802e9318df00fc94a3b035703ac1aa57c289bf24ed809f165f4a59531828d"
+    },
+    "ram": {
+      "change": "2048 MiB RAM instead of 1024 MiB",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 2048 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "5fc3d3504ba04ef3bb72474b6ad078e40f686519dfc70f16e196eabce74e32c9"
+    },
+    "machine-type": {
+      "change": "machine type i440fx instead of q35",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-i440fx-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "db31386ef6e385d5e336e785aa5403b4e535e739f8eb66e49f1f6717bfd7ab38"
+    },
+    "virtio-blk": {
+      "change": "additional virtio block device of 64 MiB",
+      "command": "qemu-system-x86_64 -accel kvm -display none -monitor none -serial stdio -nodefaults -no-user-config -no-reboot -machine pc-q35-11.1 -cpu EPYC-Rome-v4,tsc-frequency=2000000000 -smp 2 -m 1024 -rtc base=2026-01-01T00:00:00,clock=vm -blockdev driver=null-co,node-name=n0,size=67108864,read-zeroes=on -device virtio-blk-pci,drive=n0 -append 'console=ttyS0 panic=-1' -kernel KERNEL -initrd INITRD",
+      "sha256": "2fe05325603a18b1c28e793a99caac270913e91ef6b8efc38db83c072ccf544d"
+    }
+  }
+}

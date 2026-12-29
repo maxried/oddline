@@ -1,0 +1,29 @@
+name: Release
+
+# A tag such as v0.1.0 publishes this version, if all checks pass.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the tag with the version of the package
+        run: test "$GITHUB_REF_NAME" = "v$(./dev exec uv version --short)"
+      - run: ./dev exec uv build --out-dir dist
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

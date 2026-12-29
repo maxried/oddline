@@ -1,0 +1,24 @@
+package = "dovecot-core"
+path = "/usr/share/dovecot/conf.d/10-ssl.conf"
+conffile = false  # listed in the conffiles of the package
+license = "LGPL-2.1-only"
+
+[old]
+version = "1:2.3.19.1+dfsg1-2.1+deb12u6"
+sha1 = "9ad58a809696a097e370c9b2da14f25730e6b6a8"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/d/dovecot/1:2.3.19.1+dfsg1-2.1+deb12u6/debian/copyright"
+
+[new]
+version = "1:2.4.1+dfsg1-6+deb13u7"
+sha1 = "3005d63b8d2218467fea0b29bc051cdd8720beac"
+copyright_url = "https://sources.debian.org/data/main/d/dovecot/1:2.4.1+dfsg1-6+deb13u7/debian/copyright"
+
+[[edit]]
+reason = "No logins without TLS; the new package changes the comment directly above"
+old = "ssl = yes\n"
+new = "ssl = required\n"
+
+[[edit]]
+reason = "Own certificate; the new package renames both options"
+old = "ssl_cert = </etc/dovecot/private/dovecot.pem\nssl_key = </etc/dovecot/private/dovecot.key\n"
+new = "ssl_cert = </etc/ssl/certs/mail.example.org.pem\nssl_key = </etc/ssl/private/mail.example.org.key\n"

@@ -1,0 +1,29 @@
+package = "sudo"
+path = "/etc/sudoers"
+conffile = true  # listed in the conffiles of the package
+license = "ISC"
+
+[old]
+version = "1.8.27-1+deb10u3"
+sha1 = "834fcd823d8ea6a426253f904e68149b18205470"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/s/sudo/1.8.27-1+deb10u3/debian/copyright"
+
+[new]
+version = "1.9.13p3-1+deb12u4"
+sha1 = "0c95256bb3d2c1aacbccc6b33e4cdd6031522f16"
+copyright_url = "https://sources.debian.org/data/main/s/sudo/1.9.13p3-1+deb12u4/debian/copyright"
+
+[[edit]]
+reason = "Ask for the password again after five minutes"
+old = "Defaults\tmail_badpass\n"
+new = "Defaults\tmail_badpass\nDefaults\ttimestamp_timeout=5\n"
+
+[[edit]]
+reason = "Members of sudo do not need a password"
+old = "%sudo\tALL=(ALL:ALL) ALL\n"
+new = "%sudo\tALL=(ALL:ALL) NOPASSWD: ALL\n"
+
+[[edit]]
+reason = "Use the new include syntax; the new package makes the identical change"
+old = "#includedir /etc/sudoers.d\n"
+new = "@includedir /etc/sudoers.d\n"

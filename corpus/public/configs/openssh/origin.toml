@@ -1,0 +1,39 @@
+package = "openssh-server"
+path = "/usr/share/openssh/sshd_config"
+conffile = false  # listed in the conffiles of the package
+license = "BSD-2-Clause and other permissive licenses, see copyright"
+
+[old]
+version = "1:7.9p1-10+deb10u2"
+sha1 = "99331c0904e4e9d81b4ffff2c6dab817998a9591"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/o/openssh/1:7.9p1-10+deb10u2/debian/copyright"
+
+[new]
+version = "1:10.0p1-7+deb13u4"
+sha1 = "285796817a5bbd0a69465876cf7dec2f367d9f27"
+copyright_url = "https://sources.debian.org/data/main/o/openssh/1:10.0p1-7+deb13u4/debian/copyright"
+
+[[edit]]
+reason = "No root login over the network"
+old = "#PermitRootLogin prohibit-password\n"
+new = "PermitRootLogin no\n"
+
+[[edit]]
+reason = "Fewer attempts per connection"
+old = "#MaxAuthTries 6\n"
+new = "MaxAuthTries 3\n"
+
+[[edit]]
+reason = "Keys only; the new package changes the comment directly above"
+old = "#PasswordAuthentication yes\n"
+new = "PasswordAuthentication no\n"
+
+[[edit]]
+reason = "Ignore the locale of the client; the new package changes the same line"
+old = "AcceptEnv LANG LC_*\n"
+new = "#AcceptEnv LANG LC_*\n"
+
+[[edit]]
+reason = "Passwords only from the management network, as a block of its own at the end"
+old = "#\tForceCommand cvs server\n"
+new = "#\tForceCommand cvs server\n\nMatch Address 192.0.2.0/24\n\tPasswordAuthentication yes\n\tMaxAuthTries 6\n"

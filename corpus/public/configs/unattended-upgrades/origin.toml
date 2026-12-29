@@ -1,0 +1,29 @@
+package = "unattended-upgrades"
+path = "/usr/share/unattended-upgrades/50unattended-upgrades"
+conffile = false  # listed in the conffiles of the package
+license = "GPL-2.0-or-later"
+
+[old]
+version = "1.11.2"
+sha1 = "f35810e0e12d54014660fb82b68b2a13e841dbc4"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/u/unattended-upgrades/1.11.2/debian/copyright"
+
+[new]
+version = "2.12"
+sha1 = "96104cfad40037e529aa2a617d115628815c8503"
+copyright_url = "https://sources.debian.org/data/main/u/unattended-upgrades/2.12/debian/copyright"
+
+[[edit]]
+reason = "Send reports to root"
+old = "//Unattended-Upgrade::Mail \"\";\n"
+new = "Unattended-Upgrade::Mail \"root\";\n"
+
+[[edit]]
+reason = "Only report errors; the new package replaces this option"
+old = "//Unattended-Upgrade::MailOnlyOnError \"false\";\n"
+new = "Unattended-Upgrade::MailOnlyOnError \"true\";\n"
+
+[[edit]]
+reason = "Reboot on its own when needed"
+old = "//Unattended-Upgrade::Automatic-Reboot \"false\";\n"
+new = "Unattended-Upgrade::Automatic-Reboot \"true\";\n"

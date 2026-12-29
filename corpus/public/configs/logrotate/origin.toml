@@ -1,0 +1,24 @@
+package = "logrotate"
+path = "/etc/logrotate.conf"
+conffile = true  # listed in the conffiles of the package
+license = "GPL-2.0-only"
+
+[old]
+version = "3.14.0-4"
+sha1 = "9c1d243043263107211f02ba76aeed98e4e76624"  # https://snapshot.debian.org/file/<sha1>
+copyright_url = "https://sources.debian.org/data/main/l/logrotate/3.14.0-4/debian/copyright"
+
+[new]
+version = "3.22.0-1"
+sha1 = "aacc30b0aa50be3e4e910a5c6c97fc8319bb8d06"
+copyright_url = "https://sources.debian.org/data/main/l/logrotate/3.22.0-1/debian/copyright"
+
+[[edit]]
+reason = "Keep logs for a quarter instead of four weeks"
+old = "# keep 4 weeks worth of backlogs\nrotate 4\n"
+new = "# keep 12 weeks worth of backlogs\nrotate 12\n"
+
+[[edit]]
+reason = "Save disk space"
+old = "#compress\n"
+new = "compress\n"

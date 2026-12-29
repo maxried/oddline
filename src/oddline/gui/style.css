@@ -1,0 +1,15 @@
+.rows { font-family: monospace; }
+.rows row { padding: 0 6px; min-height: 0; }
+.number { opacity: 0.75; }
+.signs { font-weight: bold; }
+.note { opacity: 0.75; font-style: italic; }
+.moved { background-color: alpha(@blue_3, 0.18); }
+.changed { background-color: alpha(@yellow_4, 0.18); }
+.moved_changed { background-color: alpha(@purple_3, 0.20); }
+.added { background-color: alpha(@green_4, 0.18); }
+.removed { background-color: alpha(@red_3, 0.18); }
+.names { padding: 6px; }
+.status { padding: 6px 12px; font-feature-settings: "tnum"; }
+.lines { font-family: monospace; padding: 6px 12px; }
+.subtitle { opacity: 1; }
+.warning-text { color: @warning_color; font-weight: bold; }
